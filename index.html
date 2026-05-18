@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SS Garments — Dewas ka No.1 Men's Fashion Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* =========================================
+   CSS VARIABLES & RESET
+========================================= */
+:root {
+  --mint:    #90e0bb;
+  --teal:    #22f6a;
+  --real-teal: #226f6a;
+  --salmon:  #ff9833;
+  --lavender:#696ac8;
+  --pink:    #f184c0;
+  --dark:    #261e1b;
+  --tan:     #af6d6b;
+  --white:   #ffffff;
+  --bg:      #f8fdfb;
+  --bg2:     #eef9f5;
+  --text:    #261e1b;
+  --text-light: #6b7280;
+  --border:  #d4ede6;
+  --card-bg: #ffffff;
+  --shadow:  0 4px 24px rgba(34,111,106,0.10);
+  --shadow-lg: 0 12px 40px rgba(34,111,106,0.15);
+  --radius:  16px;
+  --radius-sm: 10px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;border:none;outline:none;font-family:'Poppins',sans-serif;}
+ul{list-style:none;}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#f0f0f0;}
+::-webkit-scrollbar-thumb{background:var(--real-teal);border-radius:3px;}
+
+/* =========================================
+   TICKER
+========================================= */
+.ticker-wrap{background:var(--real-teal);color:#fff;overflow:hidden;padding:10px 0;position:relative;z-index:1000;}
+.ticker{display:flex;animation:ticker 30s linear infinite;white-space:nowrap;}
+.ticker-item{padding:0 40px;font-size:13px;font-weight:500;letter-spacing:.5px;}
+.ticker-item span{color:var(--mint);margin:0 8px;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* =========================================
+   NAVBAR
+========================================= */
+.navbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:999;box-shadow:0 2px 16px rgba(34,111,106,0.08);}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:68px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--real-teal),var(--mint));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;box-shadow:0 4px 12px rgba(34,111,106,0.3);}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.logo-text strong{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--dark);}
+.logo-text span{font-size:10px;color:var(--real-teal);letter-spacing:1px;text-transform:uppercase;font-weight:500;}
+
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-light);transition:var(--transition);position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--real-teal);border-radius:2px;transition:var(--transition);}
+.nav-links a:hover{color:var(--real-teal);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.nav-search-bar{display:flex;align-items:center;background:var(--bg2);border:1.5px solid var(--border);border-radius:24px;padding:6px 14px;gap:8px;transition:var(--transition);}
+.nav-search-bar:focus-within{border-color:var(--real-teal);box-shadow:0 0 0 3px rgba(34,111,106,0.1);}
+.nav-search-bar input{border:none;background:transparent;font-size:13px;font-family:'Poppins',sans-serif;outline:none;width:140px;color:var(--text);}
+.nav-search-bar i{color:var(--text-light);font-size:13px;}
+
+.lang-toggle{background:var(--bg2);border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--real-teal);cursor:pointer;transition:var(--transition);}
+.lang-toggle:hover{background:var(--real-teal);color:#fff;}
+
+.cart-btn{position:relative;background:var(--real-teal);color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:var(--transition);}
+.cart-btn:hover{background:var(--dark);transform:scale(1.08);}
+.cart-count{position:absolute;top:-5px;right:-5px;background:var(--salmon);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:var(--transition);}
+
+/* Mobile Nav */
+.mobile-menu{display:none;position:fixed;inset:0;background:#fff;z-index:1100;flex-direction:column;padding:80px 30px 30px;gap:24px;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-size:22px;font-weight:600;color:var(--dark);border-bottom:1px solid var(--border);padding-bottom:16px;}
+.mobile-close{position:absolute;top:20px;right:20px;font-size:24px;color:var(--dark);cursor:pointer;}
+
+/* =========================================
+   HERO
+========================================= */
+.hero{min-height:92vh;background:linear-gradient(135deg,#e8f8f4 0%,#d0f0e8 40%,#b8e8dc 100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;overflow:hidden;position:relative;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(144,224,187,0.4) 0%,transparent 60%);pointer-events:none;}
+.hero-left{padding:80px 60px 80px 100px;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,111,106,0.1);border:1px solid var(--mint);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--real-teal);margin-bottom:24px;animation:fadeUp 0.6s ease both;}
+.hero-badge i{color:var(--salmon);}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,58px);font-weight:700;line-height:1.15;color:var(--dark);margin-bottom:12px;animation:fadeUp 0.7s ease 0.1s both;}
+.hero-title em{color:var(--real-teal);font-style:normal;}
+.hero-tagline-hi{font-size:clamp(16px,2vw,22px);color:var(--real-teal);font-weight:600;margin-bottom:8px;animation:fadeUp 0.7s ease 0.2s both;}
+.hero-tagline-en{font-size:clamp(13px,1.5vw,16px);color:var(--text-light);margin-bottom:36px;animation:fadeUp 0.7s ease 0.3s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.4s both;}
+.btn-primary{background:var(--real-teal);color:#fff;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:600;transition:var(--transition);box-shadow:0 6px 20px rgba(34,111,106,0.3);}
+.btn-primary:hover{background:var(--dark);transform:translateY(-2px);box-shadow:0 10px 28px rgba(34,111,106,0.4);}
+.btn-outline{background:transparent;color:var(--real-teal);padding:14px 32px;border-radius:50px;font-size:15px;font-weight:600;border:2px solid var(--real-teal);transition:var(--transition);}
+.btn-outline:hover{background:var(--real-teal);color:#fff;}
+.hero-stats{display:flex;gap:32px;margin-top:40px;animation:fadeUp 0.7s ease 0.5s both;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--dark);}
+.stat-label{font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:.5px;}
+
+.hero-right{position:relative;height:100%;min-height:92vh;overflow:hidden;}
+.hero-img-main{width:100%;height:100%;object-fit:cover;object-position:center;}
+.hero-card{position:absolute;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:var(--shadow-lg);animation:float 3s ease-in-out infinite;}
+.hero-card-1{bottom:120px;left:-40px;animation-delay:0s;}
+.hero-card-2{top:100px;right:30px;animation-delay:1.5s;}
+.hero-card h4{font-size:13px;font-weight:700;color:var(--dark);}
+.hero-card p{font-size:11px;color:var(--text-light);}
+.hero-card .rating{color:var(--salmon);font-size:12px;margin-top:4px;}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Hero image placeholder */
+.hero-img-placeholder{width:100%;height:100%;min-height:92vh;background:linear-gradient(160deg,#c8ede4,#90e0bb,#22a88a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+.hero-img-placeholder .store-icon{width:120px;height:120px;background:rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;}
+.hero-img-placeholder p{color:#fff;font-size:16px;font-weight:600;text-align:center;padding:0 20px;}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+.section{padding:80px 20px;}
+.section-alt{background:var(--bg2);}
+.container{max-width:1280px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:50px;}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--real-teal);margin-bottom:8px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--dark);margin-bottom:12px;line-height:1.2;}
+.section-title em{color:var(--real-teal);font-style:normal;}
+.section-subtitle{font-size:15px;color:var(--text-light);max-width:540px;margin:0 auto;}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--real-teal),var(--mint));border-radius:2px;margin:16px auto 0;}
+
+/* =========================================
+   CATEGORY GRID
+========================================= */
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.cat-card{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer;transition:var(--transition);box-shadow:var(--shadow);}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.cat-card:hover .cat-img{transform:scale(1.08);}
+.cat-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.cat-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;transition:transform 0.5s ease;}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(38,30,27,0.75) 0%,rgba(38,30,27,0.1) 60%);}
+.cat-info{position:absolute;bottom:20px;left:20px;color:#fff;}
+.cat-info h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.cat-info p{font-size:12px;opacity:.85;margin-top:2px;}
+.cat-info .cat-tag{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(4px);border-radius:12px;padding:3px 10px;font-size:11px;margin-top:6px;border:1px solid rgba(255,255,255,0.3);}
+
+/* Category backgrounds */
+.cat-0{background:linear-gradient(135deg,#90e0bb,#226f6a);}
+.cat-1{background:linear-gradient(135deg,#ff9833,#e07020);}
+.cat-2{background:linear-gradient(135deg,#696ac8,#4a4b99);}
+.cat-3{background:linear-gradient(135deg,#f184c0,#c0508a);}
+.cat-4{background:linear-gradient(135deg,#af6d6b,#8a4a48);}
+.cat-5{background:linear-gradient(135deg,#261e1b,#5a3a30);}
+
+/* =========================================
+   FILTER BAR
+========================================= */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;}
+.filter-btn{background:#fff;border:1.5px solid var(--border);border-radius:24px;padding:8px 20px;font-size:13px;font-weight:500;color:var(--text-light);cursor:pointer;transition:var(--transition);}
+.filter-btn:hover,.filter-btn.active{background:var(--real-teal);border-color:var(--real-teal);color:#fff;}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.product-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative;}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.product-card.hidden{display:none;}
+
+.product-img-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg2);}
+.product-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;color:var(--real-teal);opacity:.3;}
+.product-img-placeholder.colored{opacity:.8;}
+.product-badge{position:absolute;top:12px;left:12px;background:var(--salmon);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:12px;letter-spacing:.5px;}
+.product-badge.new{background:var(--real-teal);}
+.product-wishlist{position:absolute;top:12px;right:12px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tan);cursor:pointer;transition:var(--transition);box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+.product-wishlist:hover{color:#e05050;transform:scale(1.1);}
+.product-quick-view{position:absolute;bottom:0;left:0;right:0;background:rgba(34,111,106,0.92);color:#fff;text-align:center;padding:12px;font-size:13px;font-weight:600;transform:translateY(100%);transition:var(--transition);letter-spacing:.5px;}
+.product-card:hover .product-quick-view{transform:translateY(0);}
+.product-body{padding:16px;}
+.product-category{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-light);font-weight:600;margin-bottom:4px;}
+.product-name{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:4px;line-height:1.4;}
+.product-name-hi{font-size:11px;color:var(--text-light);margin-bottom:10px;}
+.product-price-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.product-price{font-size:18px;font-weight:700;color:var(--real-teal);}
+.product-mrp{font-size:13px;color:var(--text-light);text-decoration:line-through;}
+.product-discount{font-size:11px;font-weight:700;color:var(--salmon);}
+.btn-cart{width:100%;background:var(--real-teal);color:#fff;padding:10px;border-radius:10px;font-size:13px;font-weight:600;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-cart:hover{background:var(--dark);}
+.btn-cart i{font-size:13px;}
+
+/* =========================================
+   SALE BANNER
+========================================= */
+.sale-banner{background:linear-gradient(135deg,var(--real-teal) 0%,#1a5550 100%);color:#fff;border-radius:var(--radius);padding:50px 60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden;}
+.sale-banner::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:rgba(255,255,255,0.05);border-radius:50%;}
+.sale-banner::after{content:'';position:absolute;left:-60px;bottom:-60px;width:220px;height:220px;background:rgba(255,255,255,0.04);border-radius:50%;}
+.sale-badge{display:inline-block;background:var(--salmon);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:12px;margin-bottom:16px;letter-spacing:1px;}
+.sale-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;line-height:1.2;margin-bottom:12px;}
+.sale-desc{opacity:.85;font-size:15px;margin-bottom:24px;}
+.sale-offers{display:flex;flex-direction:column;gap:10px;}
+.sale-offer-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;backdrop-filter:blur(4px);}
+.sale-offer-icon{width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.sale-offer-text h4{font-size:14px;font-weight:700;}
+.sale-offer-text p{font-size:12px;opacity:.8;}
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.why-card{background:#fff;border-radius:var(--radius);padding:32px 24px;text-align:center;box-shadow:var(--shadow);transition:var(--transition);border:1.5px solid transparent;}
+.why-card:hover{border-color:var(--mint);transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.why-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;}
+.why-icon-0{background:#e8f8f4;color:var(--real-teal);}
+.why-icon-1{background:#fff3e8;color:var(--salmon);}
+.why-icon-2{background:#f0eef9;color:var(--lavender);}
+.why-icon-3{background:#fce8f4;color:var(--pink);}
+.why-card h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.why-card p{font-size:13px;color:var(--text-light);line-height:1.6;}
+
+/* =========================================
+   BRANDS
+========================================= */
+.brands-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:center;}
+.brand-badge{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:12px 24px;font-size:13px;font-weight:700;color:var(--real-teal);letter-spacing:.5px;transition:var(--transition);}
+.brand-badge:hover{background:var(--real-teal);color:#fff;border-color:var(--real-teal);}
+
+/* =========================================
+   TESTIMONIALS
+========================================= */
+.testimonials-wrap{position:relative;overflow:hidden;}
+.testimonials-track{display:flex;gap:24px;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);}
+.testimonial-card{min-width:calc(33.33% - 16px);background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);flex-shrink:0;}
+.test-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.test-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0;}
+.test-info h4{font-weight:700;font-size:15px;color:var(--dark);}
+.test-info p{font-size:12px;color:var(--text-light);}
+.test-stars{color:var(--salmon);font-size:13px;margin-bottom:12px;}
+.test-text{font-size:14px;color:var(--text-light);line-height:1.7;font-style:italic;}
+.test-badge{display:inline-flex;align-items:center;gap:4px;margin-top:14px;background:#e8f8f4;color:var(--real-teal);font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;}
+
+.testimonials-nav{display:flex;gap:10px;justify-content:center;margin-top:24px;}
+.test-nav-btn{width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--real-teal);transition:var(--transition);font-size:14px;}
+.test-nav-btn:hover{background:var(--real-teal);color:#fff;border-color:var(--real-teal);}
+.test-dots{display:flex;gap:6px;align-items:center;margin:0 12px;}
+.test-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:var(--transition);}
+.test-dot.active{background:var(--real-teal);width:20px;border-radius:4px;}
+
+/* =========================================
+   ABOUT
+========================================= */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-placeholder{height:480px;background:linear-gradient(135deg,var(--mint),var(--real-teal));border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;}
+.about-img-placeholder i{font-size:80px;opacity:.6;}
+.about-img-placeholder p{font-size:16px;font-weight:600;}
+.about-float-card{position:absolute;bottom:30px;left:-30px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-lg);min-width:160px;}
+.about-float-card h4{font-size:22px;font-weight:800;color:var(--real-teal);}
+.about-float-card p{font-size:12px;color:var(--text-light);}
+
+.about-content .section-header{text-align:left;}
+.about-content .divider{margin-left:0;}
+.about-content p{font-size:15px;color:var(--text-light);line-height:1.8;margin-bottom:18px;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+.about-highlight{background:var(--bg2);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;}
+.about-highlight i{font-size:20px;color:var(--real-teal);}
+.about-highlight span{font-size:13px;font-weight:600;color:var(--dark);}
+
+/* =========================================
+   CONTACT
+========================================= */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.contact-info{display:flex;flex-direction:column;gap:20px;}
+.contact-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:16px;transition:var(--transition);}
+.contact-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.contact-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.c-icon-0{background:#e8f8f4;color:var(--real-teal);}
+.c-icon-1{background:#fff3e8;color:var(--salmon);}
+.c-icon-2{background:#e8f5e9;color:#25d366;}
+.c-icon-3{background:#fce8f4;color:var(--pink);}
+.contact-detail h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.contact-detail p,.contact-detail a{font-size:13px;color:var(--text-light);line-height:1.6;}
+.contact-detail a:hover{color:var(--real-teal);}
+.btn-whatsapp{background:#25d366;color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-top:6px;transition:var(--transition);}
+.btn-whatsapp:hover{background:#1da855;transform:scale(1.03);}
+.btn-call{background:var(--real-teal);color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-top:6px;transition:var(--transition);}
+.btn-call:hover{background:var(--dark);}
+
+.map-wrap{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);height:400px;}
+.map-wrap iframe{width:100%;height:100%;border:none;}
+
+/* =========================================
+   FLOATING WHATSAPP
+========================================= */
+.float-whatsapp{position:fixed;bottom:30px;right:30px;z-index:1200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.float-wa-btn{width:58px;height:58px;background:#25d366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 24px rgba(37,211,102,0.4);transition:var(--transition);animation:pulse-wa 2s ease-in-out infinite;}
+.float-wa-btn:hover{transform:scale(1.1);animation:none;}
+@keyframes pulse-wa{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.4)}50%{box-shadow:0 6px 32px rgba(37,211,102,0.65)}}
+.float-wa-label{background:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--dark);box-shadow:var(--shadow);white-space:nowrap;}
+
+/* Mobile call button */
+.mobile-call-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:1100;background:var(--real-teal);color:#fff;padding:14px;text-align:center;font-size:16px;font-weight:700;gap:10px;align-items:center;justify-content:center;}
+.mobile-call-bar i{font-size:20px;}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer{background:var(--dark);color:#fff;padding:60px 20px 0;}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;}
+.footer-brand p{font-size:13px;opacity:.7;line-height:1.8;margin:14px 0 20px;}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.footer-social{display:flex;gap:10px;}
+.social-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:var(--transition);}
+.social-wa{background:rgba(37,211,102,0.2);color:#25d366;}
+.social-wa:hover{background:#25d366;color:#fff;}
+.social-ig{background:rgba(240,100,150,0.2);color:#f06496;}
+.social-ig:hover{background:#f06496;color:#fff;}
+.social-fb{background:rgba(66,103,178,0.2);color:#4267b2;}
+.social-fb:hover{background:#4267b2;color:#fff;}
+
+.footer-col h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:20px;color:#fff;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{font-size:13px;opacity:.7;transition:var(--transition);}
+.footer-col ul li a:hover{opacity:1;color:var(--mint);}
+.footer-col .hours-item{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-bottom:8px;}
+.hours-open{color:var(--mint);font-weight:600;opacity:1!important;}
+
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding:20px;text-align:center;max-width:1280px;margin:0 auto;}
+.footer-bottom p{font-size:13px;opacity:.6;}
+.footer-bottom span{color:var(--mint);}
+
+/* =========================================
+   SCROLL ANIMATIONS
+========================================= */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media(max-width:1100px){
+  .product-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:60px 30px 40px;}
+  .hero-right{min-height:360px;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .sale-banner{grid-template-columns:1fr;padding:36px;}
+  .category-grid{grid-template-columns:repeat(2,1fr);}
+  .nav-links{display:none;}
+  .nav-search-bar{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{display:flex;}
+  .testimonial-card{min-width:calc(100% - 0px);}
+}
+@media(max-width:680px){
+  .product-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+  .mobile-call-bar{display:flex;}
+  .float-whatsapp{bottom:80px;}
+  body{padding-bottom:60px;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .hero-btns{flex-direction:column;}
+  .sale-banner{padding:28px 24px;}
+  .sale-title{font-size:26px;}
+}
+@media(max-width:400px){
+  .product-grid{grid-template-columns:1fr 1fr;}
+  .category-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<div class="float-whatsapp">
+  <div class="float-wa-label">📦 Order on WhatsApp</div>
+  <a href="https://wa.me/919893203730?text=Hello%20SS%20Garments!%20I%20want%20to%20place%20an%20order." class="float-wa-btn" target="_blank" aria-label="WhatsApp Order">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- MOBILE CALL BAR -->
+<a href="tel:+919893203730" class="mobile-call-bar">
+  <i class="fas fa-phone"></i> Call Now: 98932 03730
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></span>
+  <a href="#home" onclick="closeMobileMenu()">🏠 Home</a>
+  <a href="#collections" onclick="closeMobileMenu()">👔 Collections</a>
+  <a href="#about" onclick="closeMobileMenu()">🏪 About Us</a>
+  <a href="#contact" onclick="closeMobileMenu()">📞 Contact</a>
+  <a href="https://wa.me/919893203730" target="_blank" style="color:#25d366;border-bottom:none;">
+    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+  </a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <div class="ticker-item">🎉 Summer Sale — Up to 40% Off <span>•</span></div>
+    <div class="ticker-item">🕌 Eid Collection Available Now <span>•</span></div>
+    <div class="ticker-item">📦 Home Delivery in Dewas & Nearby <span>•</span></div>
+    <div class="ticker-item">👔 Calvin Klein Premium Jeans in Stock <span>•</span></div>
+    <div class="ticker-item">📲 Bulk Order Discount — WhatsApp for Quotes <span>•</span></div>
+    <div class="ticker-item">⭐ Rated 4.1 on Google — Dewas ka No.1 <span>•</span></div>
+    <div class="ticker-item">🎉 Summer Sale — Up to 40% Off <span>•</span></div>
+    <div class="ticker-item">🕌 Eid Collection Available Now <span>•</span></div>
+    <div class="ticker-item">📦 Home Delivery in Dewas & Nearby <span>•</span></div>
+    <div class="ticker-item">👔 Calvin Klein Premium Jeans in Stock <span>•</span></div>
+    <div class="ticker-item">📲 Bulk Order Discount — WhatsApp for Quotes <span>•</span></div>
+    <div class="ticker-item">⭐ Rated 4.1 on Google — Dewas ka No.1 <span>•</span></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="logo-mark">SS</div>
+      <div class="logo-text">
+        <strong>SS Garments</strong>
+        <span>Dewas, M.P.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search products…" id="searchInput" oninput="filterProducts()"/>
+      </div>
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">हिं / EN</button>
+      <div class="cart-btn" onclick="showCart()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="openMobileMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge reveal"><i class="fas fa-star"></i> 4.1★ Google Rating — Dewas</div>
+    <h1 class="hero-title reveal">
+      <span id="heroTaglineHi">Style Jo Bole,</span><br/>
+      <em>Confidence Jo Dikhaye</em>
+    </h1>
+    <p class="hero-tagline-hi reveal" id="heroTaglineEn">पहनो Bold. रहो Sharp.</p>
+    <p class="hero-tagline-en reveal">Dewas ka No.1 Men's Fashion Store</p>
+    <div class="hero-btns reveal">
+      <a href="#collections" class="btn-primary">Shop Now <i class="fas fa-arrow-right" style="margin-left:6px;"></i></a>
+      <a href="https://wa.me/919893203730?text=Hello!%20I%20want%20to%20see%20your%20collection." class="btn-outline" target="_blank">
+        <i class="fab fa-whatsapp" style="margin-right:6px;"></i>Order on WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years</div></div>
+      <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+      <div class="stat-item"><div class="stat-num">4.1★</div><div class="stat-label">Google</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Open</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <img src="1000458898.webp" alt="SS Garments Store" style="width:100%;height:100%;object-fit:cover;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.15);" loading="lazy" />
+      <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);padding:20px;border-radius:0 0 20px 20px;color:#fff;">
+        <p style="margin:0;font-weight:600;">SS Garments Store Front<br/><small style="opacity:.9;">62 Chudi Bakhal, Dewas</small></p>
+      </div>
+    </div>
+    <div class="hero-card hero-card-1">
+      <h4>🕌 Eid Collection</h4>
+      <p>New arrivals just dropped</p>
+      <div class="rating">★★★★☆ 4.1 Google</div>
+    </div>
+    <div class="hero-card hero-card-2">
+      <h4>🏷️ Summer Sale</h4>
+      <p>Up to 40% off on select items</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Browse by Category</div>
+      <h2 class="section-title">Our <em>Collections</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="category-grid" id="categoryGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section section-alt" id="collections">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Handpicked for You</div>
+      <h2 class="section-title">Featured <em>Products</em></h2>
+      <p class="section-subtitle">Premium quality at honest prices — straight from Dewas to your wardrobe</p>
+      <div class="divider"></div>
+    </div>
+    <div class="filter-bar reveal" id="filterBar">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- SALE BANNER -->
+<section class="section">
+  <div class="container">
+    <div class="sale-banner reveal">
+      <div>
+        <div class="sale-badge">🔥 LIMITED TIME OFFERS</div>
+        <h2 class="sale-title">Season's Biggest<br/>Sale is Live!</h2>
+        <p class="sale-desc">Fresh stock, unbeatable prices. Visit us at 62 Chudi Bakhal or order on WhatsApp.</p>
+        <a href="https://wa.me/919893203730?text=Mujhe%20sale%20offers%20dekhne%20hain" class="btn-primary" target="_blank" style="display:inline-flex;align-items:center;gap:8px;">
+          <i class="fab fa-whatsapp"></i> Get Offers on WhatsApp
+        </a>
+      </div>
+      <div class="sale-offers">
+        <div class="sale-offer-item">
+          <div class="sale-offer-icon">🕌</div>
+          <div class="sale-offer-text"><h4>Eid Special</h4><p>Kurtas, Shirts & Trousers — up to 30% off</p></div>
+        </div>
+        <div class="sale-offer-item">
+          <div class="sale-offer-icon">☀️</div>
+          <div class="sale-offer-text"><h4>Summer Sale</h4><p>Light fabrics, cool styles — ₹399 onwards</p></div>
+        </div>
+        <div class="sale-offer-item">
+          <div class="sale-offer-icon">📦</div>
+          <div class="sale-offer-text"><h4>Bulk Order Discount</h4><p>10+ pieces? Get special trade pricing</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Why We're Different</div>
+      <h2 class="section-title">Why Choose <em>SS Garments?</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon why-icon-0"><i class="fas fa-medal"></i></div>
+        <h3>10+ Years Experience</h3>
+        <p>Serving Dewas with quality fashion since over a decade. Trusted by thousands of families.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon why-icon-1"><i class="fas fa-truck"></i></div>
+        <h3>Home Delivery</h3>
+        <p>We deliver to your doorstep in Dewas and nearby areas. Order via WhatsApp, get it fast.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon why-icon-2"><i class="fas fa-gem"></i></div>
+        <h3>Premium Quality</h3>
+        <p>From Calvin Klein Jeans to our own SS Originals — every piece is quality-checked.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon why-icon-3"><i class="fas fa-headset"></i></div>
+        <h3>24/7 Support</h3>
+        <p>Open round the clock. Call us, WhatsApp us, or walk in — we're always here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Brands We Carry</div>
+      <h2 class="section-title">Trusted <em>Labels</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="brands-row reveal">
+      <div class="brand-badge">Calvin Klein Jeans</div>
+      <div class="brand-badge">SS Originals</div>
+      <div class="brand-badge">Premium Denim</div>
+      <div class="brand-badge">Urban Street Collection</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Customer Love</div>
+      <h2 class="section-title">What Dewas <em>Says</em></h2>
+      <p class="section-subtitle">4.1 ⭐ on Google — Real customers, real reviews</p>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-wrap reveal">
+      <div class="testimonials-track" id="testimonialTrack">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+    <div class="testimonials-nav">
+      <button class="test-nav-btn" onclick="moveTestimonial(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="test-dots" id="testDots"></div>
+      <button class="test-nav-btn" onclick="moveTestimonial(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-placeholder">
+          <img src="1000458899.webp" alt="SS Garments Store Interior" style="width:100%;height:100%;object-fit:cover;border-radius:24px;" loading="lazy" />
+        </div>
+        <div class="about-float-card">
+          <h4>10+ Saal</h4>
+          <p>Dewas mein fashion ka bharosa</p>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div class="section-header">
+          <div class="section-label">Hamari Kahani</div>
+          <h2 class="section-title">About <em>SS Garments</em></h2>
+          <div class="divider"></div>
+        </div>
+        <p>SS Garments is Dewas's most trusted men's and kids' clothing store, located at the heart of 62 Chudi Bakhal. For over a decade, we've been dressing the people of Dewas — from school-going kids to working professionals — with stylish, affordable, and quality fashion.</p>
+        <p>We stock everything from casual daily wear to premium branded denim, hoodies, jackets, and kids' collections. Whether you're looking for a Calvin Klein slim fit or a bright printed shirt for your son, we have it all under one roof.</p>
+        <p style="font-weight:600;color:var(--real-teal);">We're not just a store — we're Dewas ka fashion ghar. 🏠</p>
+        <div class="about-highlights">
+          <div class="about-highlight"><i class="fas fa-map-marker-alt"></i><span>62 Chudi Bakhal, Dewas</span></div>
+          <div class="about-highlight"><i class="fas fa-clock"></i><span>Open 24 Hours</span></div>
+          <div class="about-highlight"><i class="fas fa-star"></i><span>4.1★ Google Rating</span></div>
+          <div class="about-highlight"><i class="fas fa-users"></i><span>34+ Happy Reviews</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Visit or <em>Contact Us</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-card">
+          <div class="contact-icon c-icon-0"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-detail">
+            <h4>Store Address</h4>
+            <p>62 Chudi Bakhal, Dewas<br/>Madhya Pradesh — 455001</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon c-icon-1"><i class="fas fa-phone"></i></div>
+          <div class="contact-detail">
+            <h4>Call Us</h4>
+            <p>Tap to call directly</p>
+            <a href="tel:+919893203730" class="btn-call"><i class="fas fa-phone"></i> 98932 03730</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon c-icon-2"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-detail">
+            <h4>WhatsApp Order</h4>
+            <p>Chat with us to place orders, ask for stock, or get delivery info</p>
+            <a href="https://wa.me/919893203730?text=Hello%20SS%20Garments!%20I%20want%20to%20place%20an%20order." class="btn-whatsapp" target="_blank">
+              <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon c-icon-3"><i class="fas fa-clock"></i></div>
+          <div class="contact-detail">
+            <h4>Store Hours</h4>
+            <p><strong class="hours-open">🟢 Open 24 Hours, 7 Days a Week</strong><br/>We never close — come anytime!</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.502!2d76.0501!3d22.9659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3963142c978aaf5b%3A0x9e3a7e78b7c7b6c!2sChudi%20Bakhal%2C%20Dewas%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-mark">SS</div>
+        <div class="logo-text">
+          <strong style="color:#fff;">SS Garments</strong>
+          <span style="color:var(--mint);">Dewas, M.P.</span>
+        </div>
+      </div>
+      <p>Dewas ka No.1 Men's Fashion Store. Quality clothing for men, boys & kids since 10+ years. Located at 62 Chudi Bakhal, Dewas — Open 24 hours.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/919893203730" target="_blank" class="social-icon social-wa"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-icon social-ig"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon social-fb"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Men's Shirts</a></li>
+        <li><a href="#">Men's Jeans</a></li>
+        <li><a href="#">Jackets & Hoodies</a></li>
+        <li><a href="#">Cargo & Trousers</a></li>
+        <li><a href="#">Boys' Wear</a></li>
+        <li><a href="#">Kids' Wear</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Store Hours</h4>
+      <div class="hours-item"><span>Mon – Sun</span><span class="hours-open">24 Hours</span></div>
+      <div class="hours-item"><span>Holidays</span><span class="hours-open">Open</span></div>
+      <div style="margin-top:16px;">
+        <a href="tel:+919893203730" style="color:var(--mint);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;">
+          <i class="fas fa-phone"></i> 98932 03730
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>SS Garments</span>. All rights reserved. Made with ❤️ in <span>Dewas, M.P.</span></p>
+  </div>
+</footer>
+
+<!-- CART TOAST -->
+<div id="cartToast" style="position:fixed;top:90px;right:20px;background:var(--real-teal);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);z-index:2000;transform:translateY(-20px);opacity:0;transition:all 0.3s ease;pointer-events:none;">
+  🛒 Added to cart!
+</div>
+
+<script>
+// =========================================
+// DATA
+// =========================================
+const categories = [
+  { name: "Men's Shirts", nameHi: "पुरुष शर्ट", emoji: "👔", count: "12+ Styles", id: "mens-shirts", image: "1000458874.webp" },
+  { name: "Men's Jeans", nameHi: "पुरुष जींस", emoji: "👖", count: "9+ Styles", id: "mens-jeans", image: "1000458875.webp" },
+  { name: "Jackets & Hoodies", nameHi: "जैकेट्स", emoji: "🧥", count: "6+ Styles", id: "jackets", image: "1000458876.webp" },
+  { name: "Cargo & Trousers", nameHi: "कार्गो पैंट", emoji: "🩱", count: "5+ Styles", id: "cargo", image: "1000458877.webp" },
+  { name: "Boys' Wear", nameHi: "बॉयज़ वियर", emoji: "🧒", count: "5+ Styles", id: "boys", image: "1000458878.webp" },
+  { name: "Kids' Wear", nameHi: "किड्स वियर", emoji: "👦", count: "4+ Styles", id: "kids", image: "1000458879.webp" },
+];
+
+const products = [
+  // Men's
+  { id:1, name:"Printed Full Sleeve Shirt", nameHi:"फूल स्लीव प्रिंटेड शर्ट", category:"mens-shirts", price:699, mrp:999, emoji:"👔", colors:"#f5c843,#e07020", badge:"SALE", badgeType:"", image:"1000458880.webp" },
+  { id:2, name:"Graphic Hoodie - RR Print", nameHi:"ग्राफिक हूडी आरआर", category:"jackets", price:1199, mrp:1599, emoji:"🧥", colors:"#6b7280,#374151", badge:"POPULAR", badgeType:"new", image:"1000458881.webp" },
+  { id:3, name:"Cargo Jacket - Dual Pocket", nameHi:"कार्गो जैकेट", category:"jackets", price:1499, mrp:1999, emoji:"🧥", colors:"#f97316,#1c1917", badge:"HOT", badgeType:"", image:"1000458882.webp" },
+  { id:4, name:"Light Wash Slim Fit Jeans", nameHi:"लाइट वॉश स्लिम जींस", category:"mens-jeans", price:999, mrp:1299, emoji:"👖", colors:"#93c5fd,#1e3a5f", badge:"", badgeType:"", image:"1000458883.webp" },
+  { id:5, name:"Dark Wash Stretch Jeans", nameHi:"डार्क वॉश स्ट्रेच जींस", category:"mens-jeans", price:1099, mrp:1399, emoji:"👖", colors:"#1e3a5f,#0f172a", badge:"", badgeType:"", image:"1000458884.webp" },
+  { id:6, name:"Calvin Klein Premium Jeans", nameHi:"कैल्विन क्लेन जींस", category:"mens-jeans", price:1899, mrp:2499, emoji:"👖", colors:"#3b82f6,#1e3a5f", badge:"BRANDED", badgeType:"new", image:"1000458885.webp" },
+  { id:7, name:"Cargo Pants - Multi Pocket", nameHi:"मल्टी पॉकेट कार्गो पैंट", category:"cargo", price:1299, mrp:1699, emoji:"🩱", colors:"#6b7280,#92400e", badge:"", badgeType:"", image:"1000458886.webp" },
+  { id:8, name:"Solid Slim Fit Jeans Black", nameHi:"सॉलिड ब्लैक जींस", category:"mens-jeans", price:899, mrp:1199, emoji:"👖", colors:"#1c1917,#111827", badge:"SALE", badgeType:"", image:"1000458887.webp" },
+  { id:9, name:"Bomber Jacket", nameHi:"बॉम्बर जैकेट", category:"jackets", price:1799, mrp:2299, emoji:"🧥", colors:"#9ca3af,#d4a96a", badge:"NEW", badgeType:"new", image:"1000458888.webp" },
+  // Boys
+  { id:10, name:"Boys Graphic Printed Hoodie", nameHi:"बॉयज़ ग्राफिक हूडी", category:"boys", price:699, mrp:999, emoji:"🧒", colors:"#6366f1,#4f46e5", badge:"", badgeType:"", image:"1000458889.webp" },
+  { id:11, name:"Boys Slim Jeans - Dark Wash", nameHi:"बॉयज़ डार्क जींस", category:"boys", price:749, mrp:999, emoji:"👖", colors:"#1e3a5f,#0f172a", badge:"", badgeType:"", image:"1000458890.webp" },
+  { id:12, name:"Boys Cargo Pants Khaki", nameHi:"बॉयज़ कार्गो पैंट", category:"boys", price:649, mrp:899, emoji:"🩱", colors:"#92400e,#78350f", badge:"", badgeType:"", image:"1000458891.webp" },
+  { id:13, name:"Boys Printed Casual Shirt", nameHi:"बॉयज़ कैजुअल शर्ट", category:"boys", price:499, mrp:699, emoji:"👔", colors:"#34d399,#059669", badge:"VALUE", badgeType:"new", image:"1000458892.webp" },
+  { id:14, name:"Boys Stretch Jeans Light Blue", nameHi:"बॉयज़ लाइट ब्लू जींस", category:"boys", price:699, mrp:899, emoji:"👖", colors:"#93c5fd,#60a5fa", badge:"", badgeType:"", image:"1000458893.webp" },
+  // Kids
+  { id:15, name:"Kids Denim Jeans Blue", nameHi:"किड्स डेनिम जींस", category:"kids", price:449, mrp:599, emoji:"👦", colors:"#3b82f6,#1d4ed8", badge:"", badgeType:"", image:"1000458894.webp" },
+  { id:16, name:"Kids Cargo Shorts", nameHi:"किड्स कार्गो शॉर्ट्स", category:"kids", price:349, mrp:499, emoji:"🩲", colors:"#92400e,#6b7280", badge:"VALUE", badgeType:"new", image:"1000458895.webp" },
+  { id:17, name:"Kids T-Shirt + Jeans Set", nameHi:"किड्स टी-शर्ट+जींस सेट", category:"kids", price:599, mrp:799, emoji:"👦", colors:"#f59e0b,#3b82f6", badge:"SET", badgeType:"new", image:"1000458896.webp" },
+  { id:18, name:"Kids Casual Shirt Check", nameHi:"किड्स कैजुअल शर्ट", category:"kids", price:399, mrp:549, emoji:"👔", colors:"#f87171,#fbbf24", badge:"", badgeType:"", image:"1000458897.webp" },
+];
+
+const testimonials = [
+  { name:"Rakesh Verma", initials:"RV", bg:"#226f6a", text:"Bahut achha collection hai. Maine yahan se 3 jeans aur 2 shirts li, sab premium quality thi. Price bhi dum hai. Dewas mein best men's store!", rating:5, date:"2 months ago" },
+  { name:"Sanjay Patel", initials:"SP", bg:"#696ac8", text:"Calvin Klein jeans original mili 1899 mein — kisi dusri dukaan pe itni sasti nahi. SS Garments ka bahut shukriya!", rating:5, date:"1 month ago" },
+  { name:"Mohd. Asif", initials:"MA", bg:"#f184c0", text:"Eid pe bhai ke liye kurta lene gaye the, par yahan to shirts aur jeans ka jabardast collection dekha. Bilkul Meesho jaisa experience, offline mein!", rating:4, date:"3 weeks ago" },
+  { name:"Priya Sharma", initials:"PS", bg:"#ff9833", text:"Mere bete ke liye bohot achhe kids ke kapde mile. Cargo pants aur hoodie — quality excellent thi aur delivery bhi tez thi. Highly recommended!", rating:4, date:"1 month ago" },
+  { name:"Vivek Dubey", initials:"VD", bg:"#af6d6b", text:"10+ saal se SS Garments pe aa raha hoon. Collection hamesha updated rehti hai. Bomber jacket ली thi — sab ne tarif ki!", rating:5, date:"2 weeks ago" },
+];
+
+// =========================================
+// STATE
+// =========================================
+let cartCount = 0;
+let currentFilter = "all";
+let currentLang = "en";
+let testimonialIndex = 0;
+let isMobile = window.innerWidth <= 900;
+
+// =========================================
+// RENDER CATEGORIES
+// =========================================
+function renderCategories() {
+  const grid = document.getElementById("categoryGrid");
+  grid.innerHTML = categories.map((c, i) => `
+    <div class="cat-card reveal" onclick="filterByCategory('${c.id}')" style="cursor:pointer;">
+      <div class="cat-placeholder cat-${i}" style="background:linear-gradient(135deg, ${getCatColors(i)});">
+        <img src="${c.image}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" loading="lazy" />
+        <span style="font-size:64px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-shadow:0 2px 8px rgba(0,0,0,0.3);">${c.emoji}</span>
+      </div>
+      <div class="cat-overlay"></div>
+      <div class="cat-info">
+        <h3>${c.name}</h3>
+        <p>${c.nameHi}</p>
+        <span class="cat-tag">${c.count}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function getCatColors(i) {
+  const colors = [
+    "#90e0bb,#226f6a","#ff9833,#e07020","#696ac8,#4a4b99",
+    "#f184c0,#c0508a","#af6d6b,#8a4a48","#261e1b,#5a3a30"
+  ];
+  return colors[i] || "#226f6a,#90e0bb";
+}
+
+// =========================================
+// RENDER PRODUCTS
+// =========================================
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = products.map(p => {
+    const discount = Math.round((1 - p.price/p.mrp)*100);
+    const grad = `linear-gradient(135deg, ${p.colors})`;
+    return `
+      <div class="product-card reveal" data-category="${p.category}" id="prod-${p.id}">
+        <div class="product-img-wrap" style="background:${grad};">
+          <img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />
+          <div class="product-img-placeholder colored" style="font-size:80px;color:rgba(255,255,255,0.85);opacity:0;position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${p.emoji}</div>
+          ${p.badge ? `<div class="product-badge ${p.badgeType}">${p.badge}</div>` : ""}
+          <div class="product-wishlist" onclick="toggleWishlist(this)"><i class="far fa-heart"></i></div>
+          <div class="product-quick-view" onclick="quickOrder(${p.id})">📲 Quick Order on WhatsApp</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">${getCategoryName(p.category)}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-name-hi">${p.nameHi}</div>
+          <div class="product-price-row">
+            <span class="product-price">₹${p.price.toLocaleString('en-IN')}</span>
+            ${p.mrp > p.price ? `<span class="product-mrp">₹${p.mrp.toLocaleString('en-IN')}</span><span class="product-discount">${discount}% off</span>` : ""}
+          </div>
+          <button class="btn-cart" onclick="addToCart(${p.id}, '${p.name}')">
+            <i class="fas fa-shopping-bag"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function getCategoryName(id) {
+  const map = {
+    "mens-shirts":"Men's Shirts","mens-jeans":"Men's Jeans",
+    "jackets":"Jackets & Hoodies","cargo":"Cargo & Trousers",
+    "boys":"Boys' Wear","kids":"Kids' Wear"
+  };
+  return map[id] || id;
+}
+
+// =========================================
+// RENDER FILTER BAR
+// =========================================
+function renderFilterBar() {
+  const bar = document.getElementById("filterBar");
+  const cats = [
+    {id:"all", name:"All Products"},
+    ...categories.map(c => ({id:c.id, name:c.name}))
+  ];
+  bar.innerHTML = cats.map(c => `
+    <button class="filter-btn ${c.id === 'all' ? 'active' : ''}" data-filter="${c.id}" onclick="setFilter('${c.id}', this)">
+      ${c.name}
+    </button>
+  `).join("");
+}
+
+function setFilter(id, btn) {
+  currentFilter = id;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  filterProducts();
+}
+
+function filterByCategory(id) {
+  document.getElementById("collections").scrollIntoView({behavior:"smooth"});
+  setTimeout(() => {
+    const btn = document.querySelector(`[data-filter="${id}"]`);
+    if(btn) setFilter(id, btn);
+  }, 500);
+}
+
+function filterProducts() {
+  const search = document.getElementById("searchInput")?.value?.toLowerCase() || "";
+  products.forEach(p => {
+    const card = document.getElementById(`prod-${p.id}`);
+    if(!card) return;
+    const matchCat = currentFilter === "all" || p.category === currentFilter;
+    const matchSearch = !search || p.name.toLowerCase().includes(search) || p.nameHi.includes(search);
+    card.classList.toggle("hidden", !(matchCat && matchSearch));
+  });
+}
+
+// =========================================
+// RENDER TESTIMONIALS
+// =========================================
+function renderTestimonials() {
+  const track = document.getElementById("testimonialTrack");
+  track.innerHTML = testimonials.map(t => `
+    <div class="testimonial-card">
+      <div class="test-top">
+        <div class="test-avatar" style="background:${t.bg};">${t.initials}</div>
+        <div class="test-info">
+          <h4>${t.name}</h4>
+          <p>${t.date} • Google Review</p>
+        </div>
+      </div>
+      <div class="test-stars">${"★".repeat(t.rating)}${"☆".repeat(5-t.rating)}</div>
+      <p class="test-text">"${t.text}"</p>
+      <div class="test-badge"><i class="fab fa-google"></i> Verified Google Review</div>
+    </div>
+  `).join("");
+  renderTestimonialDots();
+}
+
+function renderTestimonialDots() {
+  const dots = document.getElementById("testDots");
+  const count = isMobile ? testimonials.length : Math.ceil(testimonials.length / 3);
+  dots.innerHTML = Array.from({length: count}, (_, i) =>
+    `<div class="test-dot ${i === 0 ? 'active' : ''}" onclick="goToTestimonial(${i})"></div>`
+  ).join("");
+}
+
+function moveTestimonial(dir) {
+  const count = isMobile ? testimonials.length : Math.ceil(testimonials.length / 3);
+  testimonialIndex = (testimonialIndex + dir + count) % count;
+  updateTestimonialPosition();
+}
+
+function goToTestimonial(i) {
+  testimonialIndex = i;
+  updateTestimonialPosition();
+}
+
+function updateTestimonialPosition() {
+  const track = document.getElementById("testimonialTrack");
+  const cards = track.querySelectorAll(".testimonial-card");
+  const cardWidth = cards[0]?.offsetWidth + 24 || 0;
+  const perView = isMobile ? 1 : 3;
+  track.style.transform = `translateX(-${testimonialIndex * cardWidth * perView}px)`;
+  document.querySelectorAll(".test-dot").forEach((d,i) => d.classList.toggle("active", i === testimonialIndex));
+}
+
+// Auto-scroll testimonials
+setInterval(() => moveTestimonial(1), 5000);
+
+// =========================================
+// CART
+// =========================================
+function addToCart(id, name) {
+  cartCount++;
+  document.getElementById("cartCount").textContent = cartCount;
+  const toast = document.getElementById("cartToast");
+  toast.style.opacity = "1";
+  toast.style.transform = "translateY(0)";
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(-20px)";
+  }, 2000);
+}
+
+function showCart() {
+  if(cartCount === 0) {
+    alert("Your cart is empty! Add some items first.");
+    return;
+  }
+  const wa = `https://wa.me/919893203730?text=Hello%20SS%20Garments!%20I%20have%20${cartCount}%20item(s)%20in%20my%20cart.%20Please%20help%20me%20complete%20the%20order.`;
+  window.open(wa, "_blank");
+}
+
+function quickOrder(id) {
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  const msg = encodeURIComponent(`Hello SS Garments! I want to order:\n\n*${p.name}*\nPrice: ₹${p.price}\n\nPlease confirm availability and delivery options.`);
+  window.open(`https://wa.me/919893203730?text=${msg}`, "_blank");
+}
+
+function toggleWishlist(el) {
+  const icon = el.querySelector("i");
+  icon.classList.toggle("far");
+  icon.classList.toggle("fas");
+  el.style.color = icon.classList.contains("fas") ? "#e05050" : "var(--tan)";
+}
+
+// =========================================
+// LANGUAGE TOGGLE
+// =========================================
+const lang = {
+  hi: {
+    heroTitle: "Style Jo Bole,",
+    heroTagline: "पहनो Bold. रहो Sharp."
+  },
+  en: {
+    heroTitle: "Style Jo Bole,",
+    heroTagline: "Wear Bold. Stay Sharp."
+  }
+};
+
+function toggleLang() {
+  currentLang = currentLang === "en" ? "hi" : "en";
+  const t = lang[currentLang];
+  const title = document.getElementById("heroTaglineHi");
+  const subtitle = document.getElementById("heroTaglineEn");
+  if(title) title.textContent = t.heroTitle;
+  if(subtitle) subtitle.textContent = t.heroTagline;
+}
+
+// =========================================
+// MOBILE MENU
+// =========================================
+function openMobileMenu() {
+  document.getElementById("mobileMenu").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeMobileMenu() {
+  document.getElementById("mobileMenu").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("mobileClose").onclick = closeMobileMenu;
+
+// =========================================
+// SCROLL REVEAL
+// =========================================
+function initReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add("visible");
+        observer.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+}
+
+// =========================================
+// INIT
+// =========================================
+document.addEventListener("DOMContentLoaded", () => {
+  renderCategories();
+  renderFilterBar();
+  renderProducts();
+  renderTestimonials();
+  setTimeout(initReveal, 100);
+  
+  window.addEventListener("resize", () => {
+    isMobile = window.innerWidth <= 900;
+    renderTestimonialDots();
+    updateTestimonialPosition();
+  });
+});
+</script>
+</body>
+</html>
